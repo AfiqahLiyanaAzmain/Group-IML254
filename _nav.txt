@@ -1,0 +1,2 @@
+This file contains the standard nav/header/footer snippet used across all pages.
+Replace PAGE_TITLE, ACTIVE_PAGE, and PAGE_SPECIFIC_CONTENT as needed.

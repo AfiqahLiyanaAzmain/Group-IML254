@@ -1,0 +1,220 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Coffee tips, brewing guides, recipes, and news from the Daily Brew team." />
+  <meta name="keywords" content="daily brew, coffee, cafe, news & blog, Kuala Lumpur" />
+  <meta name="author" content="IML254 Group Project" />
+  <title>Daily Brew | News & Blog</title>
+  <link rel="stylesheet" type="text/css" href="css/style.css" />
+<style>    /* ── FORM SUCCESS POPUPS ── */
+    .form-success-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 9000; display: none;
+      align-items: center; justify-content: center; padding: 1em;
+    }
+    .form-success-overlay.open { display: flex; }
+    .form-success-box {
+      background: #fff; border-radius: 16px;
+      max-width: 420px; width: 100%;
+      text-align: center; padding: 2.5em 2em 2em;
+      box-shadow: 0 12px 50px rgba(0,0,0,0.25);
+      animation: popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275) both;
+    }
+    @keyframes popIn { from{transform:scale(0.8);opacity:0} to{transform:scale(1);opacity:1} }
+    .popup-icon { font-size: 4em; display: block; margin-bottom: 0.2em; }
+    .popup-title { color: var(--brown-mid); font-size: 1.5em; margin: 0 0 0.3em; }
+    .popup-sub { color: #888; font-size: 0.88em; margin-bottom: 1.2em; }
+    .popup-details {
+      background: var(--cream-warm); border-radius: 8px;
+      padding: 0.9em 1em; text-align: left; margin-bottom: 1.2em; font-size: 0.85em;
+    }
+    .popup-detail-row {
+      display: flex; justify-content: space-between;
+      padding: 0.28em 0; border-bottom: 1px dashed #ddd; color: #444;
+    }
+    .popup-detail-row:last-child { border: none; }
+    .popup-detail-row span:first-child { color: #888; }
+    .popup-detail-row span:last-child { font-weight: bold; color: var(--brown-dark); }
+    .popup-close-btn {
+      background: var(--brown-mid); color: #fff; border: none;
+      border-radius: 7px; padding: 0.7em 2em; font-family: 'Palatino Linotype', serif;
+      font-size: 1em; cursor: pointer; transition: background 0.25s; width: 100%;
+    }
+    .popup-close-btn:hover { background: var(--brown-dark); }
+    /* Star rating */
+    .star-row { display: flex; gap: 0.3em; margin: 0.3em 0 0.8em; }
+    .star-btn {
+      font-size: 2em; background: none; border: none; cursor: pointer;
+      color: #ddd; transition: color 0.15s, transform 0.15s; line-height: 1;
+    }
+    .star-btn.lit, .star-btn.hover { color: var(--gold); transform: scale(1.1); }
+</style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+<div class="announcement-bar">&#9749; New: Salted Caramel Cold Brew &nbsp;|&nbsp; <a href="loyalty.html">Loyalty Programme</a> &#8212; 10th coffee FREE!</div>
+<header id="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo-area">
+      <img src="image/logo.png" alt="Daily Brew logo" class="logo-img" />
+      <span class="logo-text">Daily Brew<span>Est. 2018 &bull; Specialty Coffee</span></span>
+    </a>
+    <button id="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav id="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Menu &#9662;</a>
+          <ul>
+            <li><a href="menu.html">Full Menu</a></li>
+            <li><a href="menu-drinks.html">Drinks</a></li>
+            <li><a href="menu-food.html">Food &amp; Pastries</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="order.html">Order &#9662;</a>
+          <ul>
+            <li><a href="order-dinein.html">&#127869; Dine In</a></li>
+            <li><a href="order.html">&#128666; Online / Delivery</a></li>
+          </ul>
+        </li>
+        <li><a href="reservation.html">Reserve</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="loyalty.html">Loyalty</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">More &#9662;</a>
+          <ul>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+            <li><a href="group.html">Group Members</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="page-banner"><h1>News &amp; Blog</h1><p>Stories from the cup to your screen.</p></div>
+<nav class="breadcrumb"><a href="index.html">Home</a> &rsaquo; <span>Blog</span></nav>
+<section class="section">
+  <div class="container">
+    <div class="section-title"><h2>Latest Posts</h2><div class="gold-line"></div></div>
+    <div class="grid-3">
+      <div class="blog-card reveal">
+        <div class="blog-card-img"><img src="image/coffeeee.webp"></div>
+        <div class="blog-card-body">
+          <p class="blog-meta">&#128197; June 10, 2026 &bull; Brewing Tips</p>
+          <h3>The Perfect Home Pour-Over: A Step-by-Step Guide</h3>
+          <p>You don&#39;t need a cafe to brew a great cup. With the right gear and a bit of patience, your kitchen can produce barista-level coffee.</p>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-card-img"><img src="image/bean.jpeg"></div>
+        <div class="blog-card-body">
+          <p class="blog-meta">&#128197; May 22, 2026 &bull; Origin Stories</p>
+          <h3>From Farm to Cup: Our Ethiopian Single-Origin Partnership</h3>
+          <p>We visit the Yirgacheffe region every year to meet the farmers growing our beans. Here&#39;s what we learned on our most recent trip.</p>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-card-img"><img src="image/salted.webp"></div>
+        <div class="blog-card-body">
+          <p class="blog-meta">&#128197; May 5, 2026 &bull; Recipes</p>
+          <h3>Recreating Our Salted Caramel Cold Brew at Home</h3>
+          <p>Our most popular seasonal drink is surprisingly easy to make. All you need is time, patience, and good beans.</p>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-card-img"><img src="image/delivery.jpeg"></div>
+        <div class="blog-card-body">
+          <p class="blog-meta">&#128197; April 18, 2026 &bull; Cafe Life</p>
+          <h3>Why We Still Believe in the Third Place</h3>
+          <p>In a world of delivery apps and work-from-home, the neighbourhood cafe still matters. Here&#39;s why Daily Brew is committed to the in-person experience.</p>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-card-img"><img src="image/art.jpeg"></div>
+        <div class="blog-card-body">
+          <p class="blog-meta">&#128197; April 3, 2026 &bull; Community</p>
+          <h3>Meet the Artists Exhibited on Our Walls This Season</h3>
+          <p>Every quarter, Daily Brew partners with local artists to bring fresh perspective to our walls. This season features three emerging KL creatives.</p>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-card-img"><img src="image/competition.jpeg"></div>
+        <div class="blog-card-body">
+          <p class="blog-meta">&#128197; March 14, 2026 &bull; Events</p>
+          <h3>What Happened at Our First Latte Art Championship</h3>
+          <p>We hosted 12 baristas from around Klang Valley for a friendly competition. Here&#39;s a recap of the event and the stunning art they created.</p>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:3em;padding:2em;background:var(--cream-warm);border-radius:8px;text-align:center;">
+      <h3>Subscribe to Our Newsletter</h3>
+      <p style="margin-bottom:1em;">Get brewing tips, event invites and exclusive promotions delivered to your inbox.</p>
+      <div id="newsletter-msg" style="display:none;max-width:400px;margin:0 auto 1em;"></div>
+      <form id="newsletter-form" action="#" method="post" style="display:flex;gap:0.5em;max-width:400px;margin:0 auto;flex-wrap:wrap;">
+        <input type="email" placeholder="your@email.com" required="required" style="flex:1;padding:0.75em 1em;border:1.5px solid #C5A882;border-radius:4px;font-family:'Georgia',serif;min-width:200px;" />
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo-text">&#9749; Daily Brew</span>
+      <p>Specialty coffee, warmly served. Find us daily from 7am to 10pm.</p>
+      <div class="footer-social">
+        <a href="#" class="social-link">Facebook</a>
+        <a href="#" class="social-link">Instagram</a>
+        <a href="#" class="social-link">Twitter</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Explore</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+      <li><a href="menu.html">Menu</a></li><li><a href="gallery.html">Gallery</a></li>
+      <li><a href="events.html">Events</a></li></ul></div>
+    <div class="footer-col"><h4>Visit</h4><ul>
+      <li><a href="reservation.html">Reserve a Table</a></li>
+      <li><a href="loyalty.html">Loyalty Programme</a></li>
+      <li><a href="blog.html">News &amp; Blog</a></li>
+      <li><a href="careers.html">Careers</a></li>
+      <li><a href="faq.html">FAQ</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul>
+      <li><a href="contact.html">Get in Touch</a></li>
+      <li><a href="feedback.html">Leave Feedback</a></li>
+      <li><a href="group.html">Group Members</a></li></ul>
+      <p style="margin-top:1em;font-size:0.85em;color:#7A6555;">&#128205; No. 12, Jalan Ampang,<br/>50450 Kuala Lumpur<br/>
+      &#128222; +603 2110 8899<br/>&#9993; hello@dailybrew.my</p></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="disclaimer-box" style="margin-bottom:1em;text-align:left;">
+      <strong>Disclaimer:</strong> This website is <em>not</em> the official website of Daily Brew. It was developed as a group project for IML254: Introduction to Web Content Development at Universiti Teknologi MARA (UiTM). All content is fictional and for academic purposes only.
+      Recommended browser: Google Chrome 120+ | Optimal resolution: 1280&#215;720 or higher.
+      Copyright &#169; 2026 Daily Brew (Student Project). Last updated: May 2026.
+    </div>
+    <p>&#169; 2026 Daily Brew &bull; Student Project &bull; IML254 &bull; UiTM &bull; All rights reserved.</p>
+  </div>
+</footer>
+<button id="back-to-top" style="display:none;position:fixed;bottom:2em;right:2em;background:var(--brown-mid);color:#fff;border:none;border-radius:50%;width:44px;height:44px;font-size:1.2em;cursor:pointer;z-index:500;box-shadow:0 2px 10px rgba(0,0,0,0.3);" aria-label="Back to top">&#9650;</button>
+<script type="text/javascript" src="js/main.js"></script>
+  <script type="text/javascript" src="js/emailjs-forms.js"></script>
+
+<div class="form-success-overlay" id="newsletter-success-popup">
+  <div class="form-success-box">
+    <span class="popup-icon">&#128140;</span>
+    <h2 class="popup-title">You are Subscribed!</h2>
+    <p class="popup-sub">Welcome to the Daily Brew newsletter! Expect brewing tips, exclusive deals and event invites in your inbox.</p>
+    <button class="popup-close-btn" onclick="closePopup('newsletter-success-popup')">&#10003; Great!</button>
+  </div>
+</div>
+</body></html>

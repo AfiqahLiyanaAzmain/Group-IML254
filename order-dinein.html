@@ -1,0 +1,1829 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head><script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Order from Daily Brew — Dine In or Delivery." />
+  <meta name="keywords" content="daily brew order, coffee online, dine in, delivery KL" />
+  <meta name="author" content="IML254 Group Project" />
+  <title>Daily Brew | Dine In Order</title>
+  <link rel="stylesheet" type="text/css" href="css/style.css" />
+  <style type="text/css">
+
+    /* ── PAGE LAYOUT ── */
+    .order-page {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      grid-template-rows: auto 1fr;
+      gap: 1.5em;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.5em 2em 3em;
+      align-items: start;
+    }
+
+    /* LEFT COLUMN: type toggle + menu */
+    .col-menu {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+    }
+
+    /* RIGHT TOP: Cart */
+    .col-cart {
+      grid-column: 2;
+      grid-row: 1;
+      position: sticky;
+      top: 20px;
+    }
+
+    /* RIGHT BOTTOM: Order List */
+    .col-orders {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    /* ── ORDER TYPE TOGGLE ── */
+    .type-toggle {
+      display: flex;
+      background: var(--cream-warm);
+      border-radius: 50px;
+      padding: 5px;
+      width: fit-content;
+      margin-bottom: 1.5em;
+      gap: 0;
+    }
+    .type-btn {
+      padding: 0.6em 1.8em;
+      border: none;
+      background: transparent;
+      border-radius: 50px;
+      font-family: 'Georgia', serif;
+      font-size: 0.95em;
+      cursor: pointer;
+      color: var(--brown-light);
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+    .type-btn.active {
+      background: var(--brown-mid);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(107,63,31,0.35);
+    }
+
+    /* ── CATEGORY TABS ── */
+    .cat-tabs {
+      display: flex;
+      gap: 0.5em;
+      flex-wrap: wrap;
+      margin-bottom: 1.2em;
+    }
+    .cat-tab {
+      padding: 0.4em 1.1em;
+      border: 2px solid var(--brown-light);
+      background: transparent;
+      border-radius: 30px;
+      cursor: pointer;
+      font-family: 'Georgia', serif;
+      font-size: 0.85em;
+      color: var(--brown-light);
+      transition: all 0.25s;
+    }
+    .cat-tab:hover, .cat-tab.active {
+      background: var(--brown-mid);
+      border-color: var(--brown-mid);
+      color: #fff;
+    }
+
+    /* ── SEARCH ── */
+    .menu-search {
+      width: 100%;
+      padding: 0.65em 1em 0.65em 2.4em;
+      border: 1.5px solid #C5A882;
+      border-radius: 8px;
+      font-family: 'Georgia', serif;
+      font-size: 0.92em;
+      margin-bottom: 1.2em;
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A0673A' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='M21 21l-4.35-4.35'/%3E%3C/svg%3E") no-repeat 0.7em center;
+      box-sizing: border-box;
+    }
+    .menu-search:focus { outline: none; border-color: var(--gold); }
+
+    /* ── MENU GRID ── */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9em;
+    }
+    .menu-item {
+      background: #fff;
+      border-radius: 10px;
+      padding: 0;
+      box-shadow: 0 2px 8px rgba(59,42,26,0.1);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 2px solid transparent;
+      overflow: hidden;
+    }
+    .menu-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(59,42,26,0.15);
+      border-color: var(--gold);
+    }
+    .mi-img-wrap { width: 100%; aspect-ratio: 1.3/1; background: var(--cream-warm); overflow: hidden; }
+    .mi-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mi-body  { padding: 0.8em; display: flex; flex-direction: column; flex: 1; }
+    .mi-name  { font-size: 0.88em; font-weight: bold; color: var(--brown-dark); margin-bottom: 0.15em; line-height: 1.2; }
+    .mi-desc  { font-size: 0.74em; color: #888; flex: 1; margin-bottom: 0.5em; line-height: 1.35; }
+    .mi-foot  { display: flex; justify-content: space-between; align-items: center; }
+    .mi-price { font-family: 'Palatino Linotype', serif; color: var(--brown-mid); font-weight: bold; font-size: 0.92em; }
+    .mi-add   {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--brown-mid);
+      color: #fff;
+      border: none;
+      font-size: 1.25em;
+      line-height: 1;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, transform 0.15s;
+      flex-shrink: 0;
+    }
+    .mi-add:hover  { background: var(--brown-dark); transform: scale(1.12); }
+    .mi-add:active { transform: scale(0.9); }
+
+    /* ── PANEL BASE ── */
+    .panel {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(59,42,26,0.12);
+      overflow: hidden;
+    }
+    .panel-hd {
+      background: var(--brown-dark);
+      color: var(--gold);
+      padding: 0.9em 1.3em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .panel-hd h3 { color: var(--gold); margin: 0; font-size: 1em; }
+
+    /* ── CART BADGE ── */
+    .cart-badge {
+      background: var(--gold);
+      color: var(--brown-dark);
+      border-radius: 50%;
+      width: 22px; height: 22px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75em;
+      font-weight: bold;
+      transition: transform 0.2s;
+    }
+    .cart-badge.pop { transform: scale(1.6); }
+
+    /* ── CART DETAILS FIELD ── */
+    .cart-detail {
+      padding: 0.7em 1.2em;
+      background: var(--cream-warm);
+      border-bottom: 1px solid #ddd;
+      font-size: 0.85em;
+    }
+    .cart-detail label { font-weight: bold; color: var(--brown-dark); display: block; margin-bottom: 0.25em; }
+    .cart-detail input,
+    .cart-detail textarea {
+      width: 100%;
+      padding: 0.4em 0.7em;
+      border: 1.5px solid #C5A882;
+      border-radius: 4px;
+      font-family: 'Georgia', serif;
+      font-size: 0.88em;
+      box-sizing: border-box;
+    }
+    .cart-detail textarea { resize: none; }
+
+    /* ── CART ITEMS ── */
+    .cart-body {
+      padding: 0.7em 1.2em;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .cart-empty {
+      text-align: center;
+      padding: 1.5em 1em;
+      color: #bbb;
+    }
+    .cart-empty span { font-size: 2.2em; display: block; margin-bottom: 0.3em; }
+    .cart-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+      padding: 0.5em 0;
+      border-bottom: 1px solid var(--cream-warm);
+      font-size: 0.84em;
+    }
+    .cart-row:last-child { border-bottom: none; }
+    .cr-emoji { font-size: 1.2em; flex-shrink: 0; }
+    .cr-name  { flex: 1; font-weight: bold; color: var(--brown-dark); line-height: 1.2; }
+    .cr-ctrl  { display: flex; align-items: center; gap: 0.25em; }
+    .q-btn {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid var(--brown-light);
+      background: transparent;
+      color: var(--brown-mid);
+      cursor: pointer;
+      font-size: 0.8em;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .q-btn:hover { background: var(--brown-mid); color: #fff; border-color: var(--brown-mid); }
+    .cr-qty   { min-width: 16px; text-align: center; font-weight: bold; font-size: 0.9em; }
+    .cr-price { color: var(--brown-mid); font-weight: bold; min-width: 56px; text-align: right; font-size: 0.85em; }
+
+    /* ── TOTALS ── */
+    .cart-totals {
+      padding: 0.7em 1.2em;
+      border-top: 2px solid var(--cream-warm);
+      background: #FDFAF7;
+      font-size: 0.85em;
+    }
+    .tot { display: flex; justify-content: space-between; padding: 0.2em 0; }
+    .tot.grand { font-weight: bold; font-size: 1.05em; border-top: 1px solid #ddd; padding-top: 0.45em; margin-top: 0.3em; }
+    .tot .lbl { color: #666; }
+    .tot .amt { color: var(--brown-mid); font-family: 'Palatino Linotype', serif; }
+    .min-warn {
+      margin: 0 1.2em 0.5em;
+      padding: 0.5em 0.8em;
+      background: #FFF0F0;
+      border: 1px solid #FFBBBB;
+      border-radius: 4px;
+      font-size: 0.78em;
+      color: #9B2020;
+    }
+
+    /* ── PLACE ORDER BTN ── */
+    .place-btn {
+      display: block;
+      width: calc(100% - 2.4em);
+      margin: 0.7em 1.2em;
+      padding: 0.85em;
+      background: var(--brown-mid);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-family: 'Palatino Linotype', serif;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s;
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+    .place-btn:hover    { background: var(--brown-dark); }
+    .place-btn:disabled { background: #ccc; cursor: not-allowed; }
+    .clear-btn {
+      display: block;
+      width: calc(100% - 2.4em);
+      margin: 0 1.2em 0.8em;
+      padding: 0.35em;
+      background: none;
+      border: none;
+      color: #bbb;
+      font-size: 0.76em;
+      cursor: pointer;
+      font-family: 'Georgia', serif;
+    }
+    .clear-btn:hover { color: #999; }
+
+    /* ── ORDER LIST ── */
+    .orders-body {
+      padding: 0.8em 1.2em;
+      max-height: 340px;
+      overflow-y: auto;
+    }
+    .orders-empty {
+      text-align: center;
+      padding: 1.5em 1em;
+      color: #bbb;
+      font-size: 0.88em;
+    }
+    .order-card {
+      background: var(--cream-warm);
+      border-radius: 8px;
+      padding: 0.9em 1em;
+      margin-bottom: 0.8em;
+      border-left: 4px solid var(--brown-mid);
+      font-size: 0.84em;
+    }
+    .order-card:last-child { margin-bottom: 0; }
+    .oc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4em;
+      flex-wrap: wrap;
+      gap: 0.3em;
+    }
+    .oc-num  { font-weight: bold; color: var(--brown-mid); font-family: 'Palatino Linotype', serif; font-size: 1.05em; }
+    .oc-badge {
+      font-size: 0.74em;
+      padding: 0.2em 0.7em;
+      border-radius: 20px;
+      font-weight: bold;
+      background: var(--brown-mid);
+      color: #fff;
+    }
+    .oc-badge.received  { background: #5B7DB1; }
+    .oc-badge.preparing { background: #C8852A; }
+    .oc-badge.ready     { background: #2E8B57; }
+    .oc-badge.complete  { background: #888; }
+    .oc-meta { color: #888; font-size: 0.82em; margin-bottom: 0.4em; }
+    .oc-items { color: var(--brown-dark); line-height: 1.6; }
+    .oc-total { font-weight: bold; color: var(--brown-mid); margin-top: 0.4em; text-align: right; }
+
+    /* ── STATUS BAR ── */
+    .status-track {
+      display: flex;
+      justify-content: space-between;
+      margin: 0.6em 0 0.2em;
+      position: relative;
+    }
+    .status-track::before {
+      content: '';
+      position: absolute;
+      top: 10px; left: 0; right: 0;
+      height: 2px;
+      background: #ddd;
+      z-index: 0;
+    }
+    .st-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2em;
+      font-size: 0.72em;
+      color: #bbb;
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      text-align: center;
+    }
+    .st-dot {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: #ddd;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7em;
+    }
+    .st-step.done .st-dot  { background: var(--brown-mid); color: #fff; }
+    .st-step.done          { color: var(--brown-mid); }
+    .st-step.active .st-dot { background: var(--gold); color: var(--brown-dark); animation: pulse 1.2s infinite; }
+    .st-step.active        { color: var(--brown-dark); font-weight: bold; }
+    @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(196,154,90,0.4)} 50%{box-shadow:0 0 0 6px rgba(196,154,90,0)} }
+
+    /* ── SUCCESS POPUP ── */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      z-index: 5000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1em;
+    }
+    .overlay.open { display: flex; }
+    .success-box {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      padding: 2.5em 2em 2em;
+      box-shadow: 0 12px 50px rgba(0,0,0,0.3);
+      animation: slideUp 0.4s cubic-bezier(0.175,0.885,0.32,1.275) both;
+    }
+    @keyframes slideUp { from{transform:translateY(40px);opacity:0} to{transform:translateY(0);opacity:1} }
+    .s-icon { font-size: 4em; display: block; margin-bottom: 0.2em; }
+    .s-num  {
+      font-size: 2em;
+      font-family: 'Palatino Linotype', serif;
+      color: var(--gold);
+      font-weight: bold;
+      display: block;
+      margin: 0.1em 0 0.4em;
+      letter-spacing: 0.05em;
+    }
+    .s-eta  {
+      display: inline-block;
+      background: var(--cream-warm);
+      border-radius: 30px;
+      padding: 0.35em 1.1em;
+      font-size: 0.85em;
+      color: var(--brown-mid);
+      font-weight: bold;
+      margin-bottom: 1em;
+    }
+    .s-receipt {
+      background: #F9F4EE;
+      border-radius: 8px;
+      padding: 0.9em;
+      text-align: left;
+      font-size: 0.82em;
+      margin-bottom: 1.2em;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    .s-receipt .rr { display: flex; justify-content: space-between; padding: 0.22em 0; border-bottom: 1px dashed #ddd; }
+    .s-receipt .rr:last-child { border: none; font-weight: bold; }
+    .s-btns { display: flex; gap: 0.7em; justify-content: center; flex-wrap: wrap; }
+
+    /* ── CHECKOUT MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      z-index: 4000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1em;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 12px 50px rgba(0,0,0,0.3);
+    }
+    .modal-hd {
+      background: var(--brown-dark);
+      color: var(--gold);
+      padding: 1em 1.4em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      border-radius: 14px 14px 0 0;
+    }
+    .modal-hd h2 { color: var(--gold); margin: 0; font-size: 1.1em; }
+    .modal-x { background: none; border: none; color: var(--gold); font-size: 1.5em; cursor: pointer; }
+    .modal-bd { padding: 1.3em; }
+    .msec { margin-bottom: 1.3em; }
+    .msec h3 { font-size: 0.85em; color: var(--brown-mid); margin-bottom: 0.7em; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid var(--cream-warm); padding-bottom: 0.3em; }
+    .sum-list { list-style: none; font-size: 0.88em; margin-bottom: 0.7em; }
+    .sum-list li { display: flex; justify-content: space-between; padding: 0.3em 0; border-bottom: 1px solid var(--cream-warm); }
+    .sum-list li:last-child { border: none; }
+    .sum-grand { display: flex; justify-content: space-between; font-weight: bold; padding-top: 0.4em; border-top: 2px solid var(--cream-warm); }
+    .sum-grand span:last-child { color: var(--brown-mid); }
+    .pay-opts { display: flex; flex-direction: column; gap: 0.5em; }
+    .pay-opt  { display: flex; align-items: center; gap: 0.7em; padding: 0.65em 0.9em; border: 1.5px solid #C5A882; border-radius: 7px; cursor: pointer; font-size: 0.88em; transition: all 0.2s; }
+    .pay-opt:hover { border-color: var(--brown-mid); background: var(--cream-warm); }
+    .pay-opt input { width: auto; accent-color: var(--brown-mid); }
+    .modal-err { display: none; padding: 0.6em 0.9em; background: #FFF0F0; border: 1px solid #FFBBBB; border-radius: 5px; font-size: 0.85em; color: #9B2020; margin-bottom: 0.8em; }
+    .submit-btn { width: 100%; padding: 0.9em; background: var(--brown-mid); color: #fff; border: none; border-radius: 7px; font-family: 'Palatino Linotype', serif; font-size: 1em; cursor: pointer; transition: background 0.3s; }
+    .submit-btn:hover { background: var(--brown-dark); }
+    .submit-btn:disabled { background: #ccc; cursor: not-allowed; }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 2em;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--brown-dark);
+      color: #fff;
+      padding: 0.7em 1.5em;
+      border-radius: 30px;
+      font-size: 0.88em;
+      z-index: 9999;
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.175,0.885,0.32,1.275), opacity 0.3s;
+      white-space: nowrap;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1000px) {
+      .order-page { grid-template-columns: 1fr; }
+      .col-menu  { grid-column: 1; grid-row: 1; }
+      .col-cart  { grid-column: 1; grid-row: 2; position: static; }
+      .col-orders{ grid-column: 1; grid-row: 3; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .order-page { padding: 1em; }
+      .menu-grid  { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 380px) {
+      .menu-grid  { grid-template-columns: 1fr; }
+    }
+
+    /* ── PAYMENT TABS ── */
+    .pay-tabs {
+      display: flex; gap: 0.5em; margin-bottom: 1.2em;
+    }
+    .pay-tab {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.3em;
+      padding: 0.7em 0.5em; border: 2px solid #C5A882; border-radius: 8px;
+      background: transparent; cursor: pointer; transition: all 0.25s;
+      font-family: 'Georgia', serif; font-size: 0.8em; color: var(--brown-light);
+    }
+    .pay-tab:hover { border-color: var(--brown-mid); background: var(--cream-warm); }
+    .pay-tab.active { border-color: var(--brown-mid); background: var(--brown-mid); color: #fff; }
+    .pay-tab-icon { font-size: 1.4em; }
+
+    /* ── CASH PANEL ── */
+    .pay-panel { animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+    .cash-info { text-align: center; padding: 1.2em; background: var(--cream-warm); border-radius: 8px; }
+    .cash-icon { font-size: 3em; margin-bottom: 0.3em; }
+    .cash-info h4 { color: var(--brown-dark); margin-bottom: 0.4em; }
+    .cash-info p { font-size: 0.85em; color: #666; margin-bottom: 0.8em; }
+    .cash-amount-box {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #fff; border-radius: 6px; padding: 0.7em 1em;
+      border: 1.5px solid var(--gold);
+    }
+    .cash-amount-box span { font-size: 0.85em; color: #666; }
+    .cash-amount-box strong { font-size: 1.2em; color: var(--brown-mid); font-family: 'Palatino Linotype', serif; }
+
+    /* ── CARD PREVIEW ── */
+    .card-preview {
+      width: 100%; max-width: 320px; height: 185px; margin: 0 auto 1.2em;
+      perspective: 1000px;
+    }
+    .card-front, .card-back {
+      width: 100%; height: 185px; border-radius: 14px; padding: 1.3em;
+      box-sizing: border-box; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #3B2A1A 0%, #6B3F1F 50%, #A0673A 100%);
+      color: #fff; box-shadow: 0 8px 30px rgba(59,42,26,0.4);
+      transition: all 0.4s ease;
+    }
+    .card-back {
+      background: linear-gradient(135deg, #2A1D12 0%, #4A2C16 100%);
+    }
+    .card-front::before {
+      content: ''; position: absolute; top: -40px; right: -40px;
+      width: 180px; height: 180px; border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+    }
+    .card-front::after {
+      content: ''; position: absolute; bottom: -60px; left: -30px;
+      width: 200px; height: 200px; border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    .card-chip {
+      width: 38px; height: 28px; background: linear-gradient(135deg, #D4AF37, #FFD700);
+      border-radius: 4px; margin-bottom: 1em; display: grid;
+      grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; padding: 4px;
+    }
+    .chip-line { background: rgba(0,0,0,0.3); border-radius: 1px; }
+    .card-number-display {
+      font-size: 1.15em; letter-spacing: 0.2em; margin-bottom: 1em;
+      font-family: 'Courier New', monospace; text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+    .card-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+    .card-label { font-size: 0.58em; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.15em; }
+    .card-value { font-size: 0.82em; color: #fff; letter-spacing: 0.06em; font-weight: bold; }
+    .card-brand {
+      font-size: 1.3em; font-weight: 900; font-style: italic;
+      color: rgba(255,255,255,0.9); letter-spacing: -0.02em;
+    }
+    .card-stripe { height: 42px; background: #1a1a1a; margin: 1.5em -1.3em 1em; }
+    .card-cvv-row { display: flex; align-items: center; gap: 0.8em; justify-content: flex-end; }
+    .card-cvv-label { font-size: 0.75em; color: rgba(255,255,255,0.65); }
+    .card-cvv-box {
+      background: #fff; color: #333; padding: 0.3em 1em; border-radius: 3px;
+      font-family: 'Courier New', monospace; font-size: 0.9em; letter-spacing: 0.2em;
+      min-width: 60px; text-align: center;
+    }
+
+    /* ── CARD FORM ── */
+    .card-form .form-group { margin-bottom: 0.8em; }
+    .card-form label { font-size: 0.82em; font-weight: bold; color: var(--brown-dark); display: block; margin-bottom: 0.25em; }
+    .card-form input {
+      width: 100%; padding: 0.6em 0.8em; border: 1.5px solid #C5A882;
+      border-radius: 5px; font-family: 'Courier New', monospace; font-size: 0.92em;
+      transition: border-color 0.2s; box-sizing: border-box;
+    }
+    .card-form input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(196,154,90,0.15); }
+    .secure-badge {
+      text-align: center; font-size: 0.78em; color: #2E8B57;
+      padding: 0.5em; background: #EAF5EA; border-radius: 5px; margin-top: 0.5em;
+    }
+
+    /* ── E-WALLET ── */
+    .ewallet-tabs { display: grid; grid-template-columns: repeat(4,1fr); gap: 0.4em; margin-bottom: 1em; }
+    .ew-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 0.3em;
+      padding: 0.6em 0.3em; border: 2px solid #ddd; border-radius: 8px;
+      background: #fff; cursor: pointer; transition: all 0.2s;
+      font-size: 0.72em; color: #666; font-family: 'Georgia', serif;
+    }
+    .ew-btn:hover { border-color: var(--brown-mid); transform: translateY(-2px); }
+    .ew-btn.active { border-color: var(--brown-mid); background: var(--cream-warm); color: var(--brown-dark); font-weight: bold; }
+    .ew-logo {
+      width: 36px; height: 36px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 0.85em; color: #fff;
+    }
+    .tng-logo  { background: linear-gradient(135deg, #00B4D8, #0077B6); }
+    .grab-logo { background: linear-gradient(135deg, #00B14F, #007A36); }
+    .duit-logo { background: linear-gradient(135deg, #E63946, #C1121F); }
+    .boost-logo{ background: linear-gradient(135deg, #FF6B35, #E63946); }
+
+    /* QR Panel */
+    .qr-panel { background: var(--cream-warm); border-radius: 10px; padding: 1em; text-align: center; }
+    .qr-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 0.8em; font-size: 0.88em;
+    }
+    #qr-wallet-name { font-weight: bold; color: var(--brown-dark); }
+    .qr-amount { font-size: 1.2em; font-weight: bold; color: var(--brown-mid); font-family: 'Palatino Linotype', serif; }
+    .qr-box {
+      background: #fff; border-radius: 10px; padding: 1em;
+      display: inline-block; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      margin-bottom: 0.8em; position: relative;
+    }
+    .qr-svg { width: 160px; height: 160px; display: block; }
+    .qr-timer {
+      font-size: 0.75em; color: #E63946; font-weight: bold;
+      margin-top: 0.5em; padding: 0.3em 0.8em;
+      background: #FFF0F0; border-radius: 20px; display: inline-block;
+    }
+    .qr-inst { font-size: 0.82em; color: #555; margin: 0.6em 0; }
+    .qr-logos { display: flex; gap: 0.4em; justify-content: center; flex-wrap: wrap; margin-top: 0.5em; }
+    .qr-logo-badge {
+      padding: 0.2em 0.7em; border-radius: 20px; font-size: 0.72em;
+      font-weight: bold; color: #fff;
+    }
+    .tng-badge   { background: #0077B6; }
+    .grab-badge  { background: #00B14F; }
+    .duit-badge  { background: #E63946; }
+    .boost-badge { background: #FF6B35; }
+
+    /* Processing overlay */
+    .processing-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      z-index: 9000; display: none; align-items: center; justify-content: center;
+    }
+    .processing-overlay.open { display: flex; }
+    .processing-box {
+      background: #fff; border-radius: 16px; padding: 2.5em 2em;
+      text-align: center; max-width: 320px; width: 90%;
+      box-shadow: 0 12px 50px rgba(0,0,0,0.3);
+    }
+    .processing-spinner {
+      width: 60px; height: 60px; border: 5px solid var(--cream-warm);
+      border-top-color: var(--brown-mid); border-radius: 50%;
+      animation: spin 0.8s linear infinite; margin: 0 auto 1em;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .processing-box h3 { color: var(--brown-dark); margin-bottom: 0.3em; }
+    .processing-box p { font-size: 0.88em; color: #888; margin: 0; }
+    .processing-steps { list-style: none; text-align: left; margin-top: 1em; font-size: 0.83em; }
+    .processing-steps li { padding: 0.3em 0; color: #bbb; display: flex; align-items: center; gap: 0.5em; }
+    .processing-steps li.done { color: #2E8B57; }
+    .processing-steps li.active { color: var(--brown-mid); font-weight: bold; }
+    .ps-dot { width: 16px; height: 16px; border-radius: 50%; background: #ddd; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.7em; }
+    .ps-dot.done   { background: #2E8B57; color: #fff; }
+    .ps-dot.active { background: var(--brown-mid); color: #fff; animation: pulse 1s infinite; }
+  </style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT -->
+<div class="announcement-bar">
+  &#9749; Order online — Dine In or Delivery, ready in 15 mins! &nbsp;|&nbsp;
+  <a href="loyalty.html">Loyalty members</a> earn double stamps on online orders.
+</div>
+
+<!-- HEADER -->
+<header id="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo-area">
+      <img src="image/logo.png" alt="Daily Brew logo" class="logo-img" />
+      <span class="logo-text">Daily Brew<span>Est. 2018 &bull; Specialty Coffee</span></span>
+    </a>
+    <button id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Menu &#9662;</a>
+          <ul>
+            <li><a href="menu.html">Full Menu</a></li>
+            <li><a href="menu-drinks.html">Drinks</a></li>
+            <li><a href="menu-food.html">Food &amp; Pastries</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="order.html">Order &#9662;</a>
+          <ul>
+            <li><a href="order-dinein.html">&#127869; Dine In</a></li>
+            <li><a href="order.html">&#128666; Online / Delivery</a></li>
+          </ul>
+        </li>
+        <li><a href="reservation.html">Reserve</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="loyalty.html">Loyalty</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">More &#9662;</a>
+          <ul>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+            <li><a href="group.html">&#128101; Group Members</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- BANNER -->
+<div class="page-banner" style="padding:2em 2em 1.5em;">
+  <h1>Dine In Order</h1>
+  <p>Order from your table and we will bring it right to you.</p>
+</div>
+<nav class="breadcrumb"><a href="index.html">Home</a> &rsaquo; <span>Order Online</span></nav>
+
+<!-- ═══════════════════════════════════════════════════════
+     MAIN ORDER LAYOUT  (matches your sketch)
+     LEFT : menu   |  RIGHT TOP: cart   |  RIGHT BOTTOM: orders
+     ═══════════════════════════════════════════════════════ -->
+<div class="order-page">
+
+  <!-- ══ LEFT — MENU ══ -->
+  <div class="col-menu">
+
+    <!-- Dine In / Delivery toggle -->
+    <div class="type-toggle">
+      <button class="type-btn active" id="btn-dinein" onclick="setType('dinein')">&#127869; Dine In</button>
+      <button class="type-btn" id="btn-delivery" onclick="setType('delivery')">&#128666; Delivery</button>
+    </div>
+
+    <div id="del-notice" style="display:none;padding:0.6em 0.9em;background:#EAF0FF;border:1px solid #B0C4DE;border-radius:6px;font-size:0.85em;color:#1E3A6E;margin-bottom:1em;">
+      &#128666; Delivery fee: <strong>RM 5.00</strong> &bull; Min. order: <strong>RM 20.00</strong> &bull; Est. <strong>30–45 mins</strong>
+    </div>
+
+    <!-- Category tabs -->
+    <div class="cat-tabs">
+      <button class="cat-tab active" onclick="filterCat('all',this)">All</button>
+      <button class="cat-tab" onclick="filterCat('hot',this)">&#9749; Hot</button>
+      <button class="cat-tab" onclick="filterCat('cold',this)">&#10052; Cold</button>
+      <button class="cat-tab" onclick="filterCat('food',this)">&#127842; Food &amp; Pastries</button>
+    </div>
+
+    <!-- Search -->
+    <input type="text" class="menu-search" id="menu-search" placeholder="Search menu items..." oninput="filterSearch()" />
+
+    <!-- Menu grid -->
+    <div class="menu-grid" id="menu-grid"></div>
+    <p id="no-results" style="display:none;color:#aaa;text-align:center;padding:2em 0;">No items found.</p>
+
+  </div><!-- /col-menu -->
+
+
+  <!-- ══ RIGHT TOP — CART ══ -->
+  <div class="col-cart">
+    <div class="panel">
+      <div class="panel-hd">
+        <h3>&#128722; Cart</h3>
+        <div class="cart-badge" id="cart-badge">0</div>
+      </div>
+
+      <!-- Table / Address field -->
+      <div class="cart-detail">
+        <div id="cd-dinein">
+          <label for="table-no">Table Number</label>
+          <input type="number" id="table-no" min="1" max="30" placeholder="e.g. 5" />
+        </div>
+        <div id="cd-delivery" style="display:none;">
+          <label for="del-addr">Delivery Address</label>
+          <textarea id="del-addr" rows="2" placeholder="Enter your full delivery address..."></textarea>
+        </div>
+      </div>
+
+      <!-- Cart items list -->
+      <div class="cart-body">
+        <div class="cart-empty" id="cart-empty">
+          <span>&#9749;</span>
+          <p style="margin:0;font-size:0.88em;">Your cart is empty.<br/>Tap + to add items.</p>
+        </div>
+        <div id="cart-rows"></div>
+      </div>
+
+      <!-- Totals -->
+      <div class="cart-totals" id="cart-totals" style="display:none;">
+        <div class="tot"><span class="lbl">Subtotal</span><span class="amt" id="t-sub">RM 0.00</span></div>
+        <div class="tot" id="t-del-row" style="display:none;"><span class="lbl">Delivery Fee</span><span class="amt">RM 5.00</span></div>
+        <div class="tot"><span class="lbl">SST (8%)</span><span class="amt" id="t-sst">RM 0.00</span></div>
+        <div class="tot grand"><span class="lbl">Total</span><span class="amt" id="t-total">RM 0.00</span></div>
+      </div>
+
+      <div class="min-warn" id="min-warn" style="display:none;">&#9888; Minimum RM 20.00 for delivery.</div>
+
+      <button class="place-btn" id="place-btn" onclick="openCheckout()" disabled="disabled">Place Order</button>
+      <button class="clear-btn" id="clear-btn" onclick="clearCart()" style="display:none;">&#128465; Clear cart</button>
+    </div>
+  </div><!-- /col-cart -->
+
+
+  <!-- ══ RIGHT BOTTOM — ORDER LIST ══ -->
+  <div class="col-orders">
+    <div class="panel">
+      <div class="panel-hd">
+        <h3>&#128203; My Orders</h3>
+        <span style="font-size:0.78em;color:var(--cream-warm);">This session</span>
+      </div>
+      <div class="orders-body">
+        <div class="orders-empty" id="orders-empty">
+          <p>&#128203; No orders yet.<br/>Place your first order above!</p>
+        </div>
+        <div id="orders-list"></div>
+      </div>
+    </div>
+  </div><!-- /col-orders -->
+
+</div><!-- /order-page -->
+
+
+<!-- ══ CHECKOUT MODAL ══ -->
+<div class="modal-overlay" id="checkout-overlay">
+  <div class="modal-box">
+    <div class="modal-hd">
+      <h2>&#9997; Review &amp; Confirm Order</h2>
+      <button class="modal-x" onclick="closeModal()" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-bd">
+
+      <div class="msec">
+        <h3>&#128722; Order Summary</h3>
+        <ul class="sum-list" id="modal-sum"></ul>
+        <div class="sum-grand">
+          <span>Total (incl. SST)</span>
+          <span id="modal-total">RM 0.00</span>
+        </div>
+      </div>
+
+      <div class="msec">
+        <h3>&#128100; Your Details</h3>
+        <div class="form-group">
+          <label for="co-name">Full Name *</label>
+          <input type="text" id="co-name" placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label for="co-phone">Phone Number *</label>
+          <input type="tel" id="co-phone" placeholder="+601X XXXX XXXX" />
+        </div>
+        <div class="form-group">
+          <label for="co-email">Email <span style="color:#aaa;font-weight:normal;">(optional — for receipt)</span></label>
+          <input type="email" id="co-email" placeholder="you@email.com" />
+        </div>
+      </div>
+
+      <!-- Dine-in section -->
+      <div class="msec" id="m-dinein">
+        <h3>&#127869; Dine-In Details</h3>
+        <div class="form-group">
+          <label for="co-table">Table Number *</label>
+          <input type="number" id="co-table" min="1" max="30" placeholder="e.g. 5" />
+        </div>
+        <div class="form-group">
+          <label for="co-guests">Number of Guests</label>
+          <select id="co-guests">
+            <option>1 person</option><option>2 people</option><option>3 people</option>
+            <option>4 people</option><option>5+ people</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Delivery section -->
+      <div class="msec" id="m-delivery" style="display:none;">
+        <h3>&#128666; Delivery Details</h3>
+        <div class="form-group">
+          <label for="co-addr">Full Address *</label>
+          <textarea id="co-addr" rows="3" placeholder="Unit, street, area, postcode..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="co-note">Note for Rider</label>
+          <input type="text" id="co-note" placeholder="e.g. Blue gate, opposite 7-Eleven" />
+        </div>
+      </div>
+
+      <div class="msec">
+        <h3>&#128179; Payment Method</h3>
+
+        <!-- Payment method tabs -->
+        <div class="pay-tabs">
+          <button type="button" class="pay-tab active" onclick="switchPay('cash',this)">
+            <span class="pay-tab-icon">&#128181;</span>
+            <span>Cash</span>
+          </button>
+          <button type="button" class="pay-tab" onclick="switchPay('card',this)">
+            <span class="pay-tab-icon">&#128179;</span>
+            <span>Card</span>
+          </button>
+          <button type="button" class="pay-tab" onclick="switchPay('ewallet',this)">
+            <span class="pay-tab-icon">&#128241;</span>
+            <span>e-Wallet</span>
+          </button>
+        </div>
+        <input type="hidden" id="pay-method" value="cash" />
+
+        <!-- CASH PANEL -->
+        <div id="pay-cash" class="pay-panel">
+          <div class="cash-info">
+            <div class="cash-icon">&#128181;</div>
+            <h4>Pay at Counter / Door</h4>
+            <p>Pay with cash when your order arrives at your table or door. Please prepare the exact amount if possible.</p>
+            <div class="cash-amount-box">
+              <span>Amount to prepare</span>
+              <strong id="cash-amount-display">RM 0.00</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD PANEL -->
+        <div id="pay-card" class="pay-panel" style="display:none;">
+          <!-- Visual card preview -->
+          <div class="card-preview" id="card-preview">
+            <div class="card-front" id="card-front">
+              <div class="card-chip">
+                <div class="chip-line"></div><div class="chip-line"></div>
+                <div class="chip-line"></div><div class="chip-line"></div>
+              </div>
+              <div class="card-number-display" id="card-num-display">•••• •••• •••• ••••</div>
+              <div class="card-bottom">
+                <div>
+                  <div class="card-label">Card Holder</div>
+                  <div class="card-value" id="card-name-display">FULL NAME</div>
+                </div>
+                <div>
+                  <div class="card-label">Expires</div>
+                  <div class="card-value" id="card-exp-display">MM/YY</div>
+                </div>
+                <div class="card-brand" id="card-brand-logo">VISA</div>
+              </div>
+            </div>
+            <div class="card-back" id="card-back" style="display:none;">
+              <div class="card-stripe"></div>
+              <div class="card-cvv-row">
+                <div class="card-cvv-label">CVV</div>
+                <div class="card-cvv-box"><span id="card-cvv-display">•••</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card form -->
+          <div class="card-form">
+            <div class="form-group">
+              <label for="c-num">Card Number *</label>
+              <div style="position:relative;">
+                <input type="text" id="c-num" maxlength="19" placeholder="1234 5678 9012 3456"
+                  oninput="fmtCardNum(this)" onfocus="showCardFront()"
+                  style="padding-right:3em;" />
+                <span id="c-brand-icon" style="position:absolute;right:0.8em;top:50%;transform:translateY(-50%);font-size:1.3em;"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="c-name">Cardholder Name *</label>
+              <input type="text" id="c-name" placeholder="As printed on card"
+                oninput="document.getElementById('card-name-display').textContent = this.value.toUpperCase() || 'FULL NAME'" />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8em;">
+              <div class="form-group">
+                <label for="c-exp">Expiry Date *</label>
+                <input type="text" id="c-exp" maxlength="5" placeholder="MM/YY"
+                  oninput="fmtExpiry(this)" onfocus="showCardFront()" />
+              </div>
+              <div class="form-group">
+                <label for="c-cvv">CVV *</label>
+                <input type="text" id="c-cvv" maxlength="4" placeholder="•••"
+                  oninput="fmtCVV(this)" onfocus="showCardBack()" onblur="showCardFront()" />
+              </div>
+            </div>
+            <div class="secure-badge">
+              <span>&#128274;</span> Secured with 256-bit SSL encryption
+            </div>
+          </div>
+        </div>
+
+        <!-- E-WALLET PANEL -->
+        <div id="pay-ewallet" class="pay-panel" style="display:none;">
+          <div class="ewallet-tabs">
+            <button type="button" class="ew-btn active" onclick="selectWallet('tng',this)">
+              <span class="ew-logo tng-logo">TnG</span>
+              <span>Touch 'n Go</span>
+            </button>
+            <button type="button" class="ew-btn" onclick="selectWallet('grabpay',this)">
+              <span class="ew-logo grab-logo">G</span>
+              <span>GrabPay</span>
+            </button>
+            <button type="button" class="ew-btn" onclick="selectWallet('duitnow',this)">
+              <span class="ew-logo duit-logo">D</span>
+              <span>DuitNow</span>
+            </button>
+            <button type="button" class="ew-btn" onclick="selectWallet('boost',this)">
+              <span class="ew-logo boost-logo">B</span>
+              <span>Boost</span>
+            </button>
+          </div>
+
+          <!-- QR Code display -->
+          <div class="qr-panel" id="qr-panel">
+            <div class="qr-header">
+              <span id="qr-wallet-name">Touch 'n Go eWallet</span>
+              <span class="qr-amount" id="qr-amount">RM 0.00</span>
+            </div>
+            <div class="qr-box">
+              <!-- SVG QR code (realistic pattern) -->
+              <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="qr-svg" id="qr-svg">
+                <!-- QR finder patterns -->
+                <rect width="200" height="200" fill="white"/>
+                <!-- Top-left finder -->
+                <rect x="10" y="10" width="56" height="56" fill="#3B2A1A" rx="4"/>
+                <rect x="18" y="18" width="40" height="40" fill="white" rx="2"/>
+                <rect x="26" y="26" width="24" height="24" fill="#3B2A1A" rx="2"/>
+                <!-- Top-right finder -->
+                <rect x="134" y="10" width="56" height="56" fill="#3B2A1A" rx="4"/>
+                <rect x="142" y="18" width="40" height="40" fill="white" rx="2"/>
+                <rect x="150" y="26" width="24" height="24" fill="#3B2A1A" rx="2"/>
+                <!-- Bottom-left finder -->
+                <rect x="10" y="134" width="56" height="56" fill="#3B2A1A" rx="4"/>
+                <rect x="18" y="142" width="40" height="40" fill="white" rx="2"/>
+                <rect x="26" y="150" width="24" height="24" fill="#3B2A1A" rx="2"/>
+                <!-- Data modules (randomised pattern) -->
+                <rect x="76" y="10" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="92" y="10" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="108" y="10" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="84" y="18" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="100" y="18" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="116" y="18" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="76" y="26" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="108" y="26" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="124" y="26" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="84" y="34" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="92" y="34" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="116" y="34" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="76" y="42" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="100" y="42" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="124" y="42" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="76" y="50" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="92" y="50" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="108" y="50" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="10" y="76" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="26" y="76" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="42" y="76" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="58" y="76" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="76" y="76" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="92" y="76" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="116" y="76" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="132" y="76" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="148" y="76" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="164" y="76" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="182" y="76" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="18" y="84" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="50" y="84" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="84" y="84" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="108" y="84" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="124" y="84" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="140" y="84" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="172" y="84" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="10" y="92" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="34" y="92" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="58" y="92" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="76" y="92" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="100" y="92" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="132" y="92" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="156" y="92" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="182" y="92" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="26" y="100" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="42" y="100" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="68" y="100" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="84" y="100" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="108" y="100" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="124" y="100" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="148" y="100" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="164" y="100" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="10" y="108" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="50" y="108" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="76" y="108" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="100" y="108" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="116" y="108" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="140" y="108" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="172" y="108" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="182" y="108" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="18" y="116" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="34" y="116" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="68" y="116" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="92" y="116" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="124" y="116" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="148" y="116" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="164" y="116" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="76" y="134" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="92" y="134" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="116" y="134" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="140" y="134" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="164" y="134" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="182" y="134" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="84" y="142" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="108" y="142" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="124" y="142" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="148" y="142" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="172" y="142" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="76" y="150" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="100" y="150" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="116" y="150" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="132" y="150" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="164" y="150" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="182" y="150" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="84" y="158" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="92" y="158" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="108" y="158" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="140" y="158" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="156" y="158" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="76" y="166" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="100" y="166" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="124" y="166" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="148" y="166" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="172" y="166" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="92" y="174" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="116" y="174" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="132" y="174" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="156" y="174" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="182" y="174" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="76" y="182" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="108" y="182" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="124" y="182" width="8" height="8" fill="#3B2A1A"/>
+                <rect x="164" y="182" width="8" height="8" fill="#3B2A1A"/>
+                <!-- Centre logo -->
+                <rect x="88" y="88" width="24" height="24" fill="white"/>
+                <text x="100" y="104" text-anchor="middle" font-size="14" fill="#6B3F1F" font-weight="bold">DB</text>
+              </svg>
+              <div class="qr-timer" id="qr-timer">
+                <span>&#128338;</span> Expires in <span id="qr-countdown">05:00</span>
+              </div>
+            </div>
+            <p class="qr-inst">Open your <strong id="qr-app-name">Touch 'n Go</strong> app &rarr; Scan QR &rarr; Confirm payment</p>
+            <div class="qr-logos">
+              <span class="qr-logo-badge tng-badge">TnG</span>
+              <span class="qr-logo-badge grab-badge">GrabPay</span>
+              <span class="qr-logo-badge duit-badge">DuitNow</span>
+              <span class="qr-logo-badge boost-badge">Boost</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="msec">
+        <h3>&#128221; Special Instructions</h3>
+        <textarea id="co-special" rows="2"
+          style="width:100%;padding:0.55em 0.8em;border:1.5px solid #C5A882;border-radius:5px;font-family:'Georgia',serif;font-size:0.88em;resize:none;box-sizing:border-box;"
+          placeholder="Allergies, less ice, extra shot, no onion..."></textarea>
+      </div>
+
+      <div class="modal-err" id="modal-err"></div>
+      <button class="submit-btn" id="submit-btn" onclick="submitOrder()">&#10003; Confirm &amp; Place Order</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ SUCCESS POPUP ══ -->
+<div class="overlay" id="success-overlay">
+  <div class="success-box">
+    <span class="s-icon">&#127881;</span>
+    <h2 style="color:var(--brown-mid);margin:0 0 0.1em;">Order Confirmed!</h2>
+    <p style="color:#888;font-size:0.88em;margin:0;">Your order number</p>
+    <span class="s-num" id="s-num">#DB-0000</span>
+    <div class="s-eta" id="s-eta">Ready in ~15 minutes</div>
+    <div class="s-receipt" id="s-receipt"></div>
+    <p style="font-size:0.85em;color:#666;margin:0 0 1.2em;" id="s-detail"></p>
+    <div class="s-btns">
+      <button onclick="closeSuccess()" class="btn btn-primary">&#127829; Order More</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+
+<!-- FOOTER -->
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo-text">&#9749; Daily Brew</span>
+      <p>Specialty coffee, warmly served. Daily from 7am to 10pm.</p>
+      <div class="footer-social">
+        <a href="#" class="social-link">Facebook</a>
+        <a href="#" class="social-link">Instagram</a>
+        <a href="#" class="social-link">Twitter</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Explore</h4><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Visit</h4><ul>
+      <li><a href="reservation.html">Reserve a Table</a></li>
+      <li><a href="loyalty.html">Loyalty Programme</a></li>
+      <li><a href="blog.html">News &amp; Blog</a></li>
+      <li><a href="careers.html">Careers</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul>
+      <li><a href="contact.html">Get in Touch</a></li>
+      <li><a href="feedback.html">Leave Feedback</a></li>
+      <li><a href="group.html">&#128101; Group Members</a></li>
+    </ul>
+    <p style="margin-top:1em;font-size:0.85em;color:#7A6555;">
+      &#128205; No. 12, Jalan Ampang,<br/>50450 Kuala Lumpur<br/>
+      &#128222; +603 2110 8899
+    </p></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="disclaimer-box" style="margin-bottom:1em;text-align:left;">
+      <strong>Disclaimer:</strong> This website is <em>not</em> the official website of Daily Brew.
+      Developed as a group project for IML254 at UiTM. All content is fictional and for academic purposes only.
+      Recommended browser: Google Chrome 120+ | Resolution: 1280&#215;720+.
+      Copyright &#169; 2026 Daily Brew (Student Project). Last updated: May 2026.
+    </div>
+    <p>&#169; 2026 Daily Brew &bull; Student Project &bull; IML254 &bull; UiTM</p>
+  </div>
+</footer>
+
+<button id="back-to-top" style="display:none;position:fixed;bottom:2em;right:2em;background:var(--brown-mid);color:#fff;border:none;border-radius:50%;width:44px;height:44px;font-size:1.2em;cursor:pointer;z-index:500;box-shadow:0 2px 10px rgba(0,0,0,0.3);" aria-label="Back to top">&#9650;</button>
+
+<script type="text/javascript" src="js/main.js"></script>
+<script type="text/javascript">
+/* ================================================================
+   DAILY BREW — ORDER PAGE
+================================================================ */
+
+// ── MENU DATA (matches menu.html / menu-drinks.html / menu-food.html) ──
+var MENU = [
+  // HOT
+  {id:1,  name:"Espresso",          emoji:"☕", img:"image/expresso.png",         cat:"hot",  price:7.00,  desc:"A rich and bold shot of freshly brewed premium espresso."},
+  {id:2,  name:"Americano",         emoji:"☕", img:"image/americano.png",        cat:"hot",  price:10.00, desc:"Smooth espresso blended with hot water for a balanced taste."},
+  {id:3,  name:"Latte",             emoji:"☕", img:"image/latte.png",            cat:"hot",  price:12.90, desc:"Creamy steamed milk combined with a rich espresso shot."},
+  {id:4,  name:"Cappuccino",        emoji:"☕", img:"image/cappucino.png",        cat:"hot",  price:11.90, desc:"A perfect blend of espresso, steamed milk, and milk foam."},
+  {id:5,  name:"Chocolate",         emoji:"🍫", img:"image/hotchoco.png",         cat:"hot",  price:14.50, desc:"Rich and creamy hot chocolate made with premium cocoa."},
+  {id:6,  name:"Matcha Latte",      emoji:"🍵", img:"image/matchalatte.png",      cat:"hot",  price:14.00, desc:"Smooth Japanese matcha blended with creamy steamed milk."},
+  {id:7,  name:"Salted Caremel",      emoji:"☕", img:"image/saltedcaremel.jpeg",      cat:"hot",  price:14.00, desc:"Creamy, sweet, and lightly salted for a balanced treat."},
+  // COLD
+  {id:8,  name:"Ice Matcha Latte",  emoji:"🧊", img:"image/icedmatchalatte.png",  cat:"cold", price:14.00, desc:"Refreshing iced matcha with creamy milk and a smooth finish."},
+  {id:9,  name:"Matcha Caramel",    emoji:"🧊", img:"image/matchacaramel.png",    cat:"cold", price:15.90, desc:"Creamy iced matcha sweetened with rich caramel syrup."},
+  {id:10,  name:"Matcha Lavender",   emoji:"🧊", img:"image/matchalavender.png",   cat:"cold", price:15.00, desc:"A floral blend of premium matcha and fragrant lavender."},
+  {id:11, name:"Matcha Strawberry", emoji:"🧊", img:"image/matchastrawberry.png", cat:"cold", price:17.00, desc:"Sweet strawberry paired with smooth and earthy matcha."},
+  {id:12, name:"Chocolate",         emoji:"🧊", img:"image/icechoco.png",         cat:"cold", price:17.00, desc:"Refreshing iced chocolate made with rich premium cocoa."},
+  {id:13, name:"Chocolate Blend",   emoji:"🧊", img:"image/chocoblend.png",       cat:"cold", price:17.00, desc:"A creamy blended chocolate drink topped with chocolate goodness."},
+  {id:14, name:"Lime Limeade",      emoji:"🍋", img:"image/lime%20limeade.png",   cat:"cold", price:13.50, desc:"A refreshing citrus drink with a tangy and zesty lime flavor."},
+  {id:15, name:"Peach Tea",         emoji:"🍑", img:"image/peachtea.png",         cat:"cold", price:14.50, desc:"Refreshing iced tea infused with the sweet taste of juicy peaches."},
+  {id:16, name:"Dragon Frappucino",         emoji:"🧊", img:"image/dragonfruit frappucino.png",         cat:"cold", price:13.00, desc:"A refreshing blend of sweet dragonfruit and creamy ice."},
+  // FOOD & PASTRIES
+  {id:17, name:"Mochi Chocolate",   emoji:"🍡", img:"image/mochi.png",            cat:"food", price:12.00, desc:"Soft and chewy mochi filled with rich, creamy chocolate."},
+  {id:18, name:"Baby Pancake",      emoji:"🥞", img:"image/babypancake.png",      cat:"food", price:9.00,  desc:"Fluffy mini pancakes served warm with a delicious sweetness."},
+  {id:19, name:"Chocolate Moist",   emoji:"🍰", img:"image/chocomoist.png",       cat:"food", price:8.00,  desc:"Rich, moist chocolate cake with a soft and indulgent texture."},
+  {id:20, name:"Tiramisu",          emoji:"🍰", img:"image/tiramisu.png",         cat:"food", price:6.50,  desc:"Classic Italian dessert layered with coffee and mascarpone cream."},
+  {id:21, name:"Ice Cream",         emoji:"🍨", img:"image/icecream.png",         cat:"food", price:6.50,  desc:"Creamy, refreshing ice cream available in delightful flavors."},
+  {id:22, name:"Cookies",         emoji:"🍪", img:"image/cookies.png",         cat:"food", price:5.50,  desc:"Freshly baked cookies with a soft center and crispy edges."},
+  {id:23, name:"Toast",         emoji:"🍪", img:"image/toast.png",         cat:"food", price:3.50,  desc:"Perfectly toasted bread served warm with your favourite spread."},
+
+
+];
+
+// ── STATE ─────────────────────────────────────────────────────────
+var cart       = [];
+var orderType  = 'dinein';
+var activeCat  = 'all';
+var ordersList = [];   // all placed orders this session
+var orderCount = 0;
+
+// ── RENDER MENU ───────────────────────────────────────────────────
+function getFiltered() {
+  var q = (document.getElementById('menu-search').value || '').toLowerCase();
+  return MENU.filter(function(m) {
+    return (activeCat === 'all' || m.cat === activeCat) &&
+           (!q || m.name.toLowerCase().indexOf(q) !== -1 || m.desc.toLowerCase().indexOf(q) !== -1);
+  });
+}
+
+function renderMenu() {
+  var items = getFiltered();
+  var grid  = document.getElementById('menu-grid');
+  var none  = document.getElementById('no-results');
+  if (!items.length) { grid.innerHTML = ''; none.style.display = ''; return; }
+  none.style.display = 'none';
+  grid.innerHTML = items.map(function(m) {
+    return '<div class="menu-item" onclick="addToCart(' + m.id + ')">' +
+      '<div class="mi-img-wrap"><img src="' + m.img + '" alt="' + m.name + '" loading="lazy" /></div>' +
+      '<div class="mi-body">' +
+      '<div class="mi-name">'  + m.name  + '</div>' +
+      '<div class="mi-desc">'  + m.desc  + '</div>' +
+      '<div class="mi-foot">' +
+        '<span class="mi-price">RM ' + m.price.toFixed(2) + '</span>' +
+        '<button class="mi-add" onclick="event.stopPropagation();addToCart(' + m.id + ')" title="Add to cart">+</button>' +
+      '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function filterCat(cat, btn) {
+  activeCat = cat;
+  document.querySelectorAll('.cat-tab').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  renderMenu();
+}
+function filterSearch() { renderMenu(); }
+
+// ── CART ──────────────────────────────────────────────────────────
+function addToCart(id) {
+  var m = MENU.find(function(x) { return x.id === id; });
+  if (!m) return;
+  var ex = cart.find(function(x) { return x.id === id; });
+  if (ex) { ex.qty++; } else { cart.push({id:m.id, name:m.name, emoji:m.emoji, price:m.price, qty:1}); }
+  renderCart();
+  showToast(m.emoji + ' ' + m.name + ' added!');
+  var b = document.getElementById('cart-badge');
+  b.classList.add('pop');
+  setTimeout(function() { b.classList.remove('pop'); }, 280);
+}
+
+function changeQty(id, d) {
+  var i = cart.findIndex(function(x) { return x.id === id; });
+  if (i < 0) return;
+  cart[i].qty += d;
+  if (cart[i].qty <= 0) cart.splice(i, 1);
+  renderCart();
+}
+
+function clearCart() { cart = []; renderCart(); }
+
+function getSub()   { return cart.reduce(function(s,c){ return s + c.price*c.qty; }, 0); }
+function getFee()   { return orderType === 'delivery' ? 5 : 0; }
+function getTotal() { return (getSub() + getFee()) * 1.08; }
+
+function renderCart() {
+  var count = cart.reduce(function(s,c){ return s+c.qty; }, 0);
+
+  // badge
+  document.getElementById('cart-badge').textContent = count;
+  var nb = document.getElementById('nav-badge');
+  if (nb) { nb.style.display = count > 0 ? 'inline' : 'none'; nb.textContent = count; }
+
+  var empty = cart.length === 0;
+  document.getElementById('cart-empty').style.display  = empty ? '' : 'none';
+  document.getElementById('cart-totals').style.display = empty ? 'none' : '';
+  document.getElementById('clear-btn').style.display   = empty ? 'none' : '';
+
+  // rows
+  document.getElementById('cart-rows').innerHTML = cart.map(function(c) {
+    return '<div class="cart-row">' +
+      '<span class="cr-emoji">' + c.emoji + '</span>' +
+      '<span class="cr-name">'  + c.name  + '</span>' +
+      '<div class="cr-ctrl">' +
+        '<button class="q-btn" onclick="changeQty(' + c.id + ',-1)">&#8722;</button>' +
+        '<span class="cr-qty">' + c.qty + '</span>' +
+        '<button class="q-btn" onclick="changeQty(' + c.id + ',1)">+</button>' +
+      '</div>' +
+      '<span class="cr-price">RM ' + (c.price*c.qty).toFixed(2) + '</span>' +
+    '</div>';
+  }).join('');
+
+  // totals
+  var sub = getSub(), fee = getFee(), tax = (sub+fee)*0.08, total = sub+fee+tax;
+  document.getElementById('t-sub').textContent   = 'RM ' + sub.toFixed(2);
+  document.getElementById('t-sst').textContent   = 'RM ' + tax.toFixed(2);
+  document.getElementById('t-total').textContent = 'RM ' + total.toFixed(2);
+  document.getElementById('t-del-row').style.display = fee ? '' : 'none';
+
+  // min warn (show warning but DON'T block the button)
+  var belowMin = orderType === 'delivery' && sub < 20 && sub > 0;
+  document.getElementById('min-warn').style.display = belowMin ? '' : 'none';
+
+  // place btn — only requires at least 1 item in cart
+  updateCashAmount();
+  var btn = document.getElementById('place-btn');
+  btn.disabled    = count === 0;
+  btn.textContent = count > 0
+    ? 'Place Order — RM ' + total.toFixed(2)
+    : 'Place Order';
+}
+
+// ── ORDER TYPE ────────────────────────────────────────────────────
+function setType(t) {
+  orderType = t;
+  document.getElementById('btn-dinein').classList.toggle('active',   t === 'dinein');
+  document.getElementById('btn-delivery').classList.toggle('active', t === 'delivery');
+  document.getElementById('del-notice').style.display   = t === 'delivery' ? '' : 'none';
+  document.getElementById('cd-dinein').style.display    = t === 'dinein'   ? '' : 'none';
+  document.getElementById('cd-delivery').style.display  = t === 'delivery' ? '' : 'none';
+  renderCart();
+}
+
+// ── CHECKOUT ──────────────────────────────────────────────────────
+function openCheckout() {
+  if (!cart.length) return;
+
+  // Summary
+  document.getElementById('modal-sum').innerHTML = cart.map(function(c) {
+    return '<li><span>' + c.emoji + ' ' + c.name + ' <span style="color:#aaa">x' + c.qty + '</span></span>' +
+           '<span style="color:var(--brown-mid);font-weight:bold;">RM ' + (c.price*c.qty).toFixed(2) + '</span></li>';
+  }).join('');
+  document.getElementById('modal-total').textContent = 'RM ' + getTotal().toFixed(2);
+
+  // Sync fields
+  var tv = document.getElementById('table-no').value;
+  if (tv) document.getElementById('co-table').value = tv;
+  var av = document.getElementById('del-addr').value;
+  if (av) document.getElementById('co-addr').value = av;
+
+  document.getElementById('m-dinein').style.display   = orderType === 'dinein'   ? '' : 'none';
+  document.getElementById('m-delivery').style.display = orderType === 'delivery' ? '' : 'none';
+  document.getElementById('modal-err').style.display  = 'none';
+
+  document.getElementById('checkout-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('checkout-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── SUBMIT ────────────────────────────────────────────────────────
+function submitOrder() {
+  var name  = document.getElementById('co-name').value.trim();
+  var phone = document.getElementById('co-phone').value.trim();
+  var err   = document.getElementById('modal-err');
+  var btn   = document.getElementById('submit-btn');
+
+  if (!name || !phone) {
+    err.textContent = '⚠ Please enter your name and phone number.';
+    err.style.display = '';
+    return;
+  }
+  if (orderType === 'dinein' && !document.getElementById('co-table').value) {
+    err.textContent = '⚠ Please enter your table number.';
+    err.style.display = '';
+    return;
+  }
+  if (orderType === 'delivery') {
+    if (!document.getElementById('co-addr').value.trim()) {
+      err.textContent = '⚠ Please enter your delivery address.';
+      err.style.display = '';
+      return;
+    }
+    if (getSub() < 20) {
+      err.textContent = '⚠ Minimum order for delivery is RM 20.00. Your subtotal is RM ' + getSub().toFixed(2) + '.';
+      err.style.display = '';
+      return;
+    }
+  }
+
+  err.style.display = 'none';
+  btn.disabled = true;
+  btn.textContent = 'Processing...';
+
+  var payMethod = document.getElementById('pay-method').value;
+
+  function doPlaceOrder() {
+    orderCount++;
+    var num     = '#DB-' + (Math.floor(Math.random()*9000) + 1000);
+    var sub     = getSub();
+    var fee     = getFee();
+    var tax     = (sub + fee) * 0.08;
+    var total   = sub + fee + tax;
+    var pay     = document.getElementById('pay-method').value || 'cash';
+    var table   = document.getElementById('co-table').value;
+    var addr    = document.getElementById('co-addr') ? document.getElementById('co-addr').value : '';
+    var special = document.getElementById('co-special').value;
+    var email   = document.getElementById('co-email').value.trim();
+    var payMap  = {cash:'Cash',card:'Card',ewallet:'e-Wallet'};
+
+    // Save order
+    var order = {
+      num: num, name: name, phone: phone, email: email,
+      type: orderType, table: table, address: addr,
+      items: cart.slice(), sub: sub, fee: fee, tax: tax, total: total,
+      payment: payMap[pay], special: special,
+      time: new Date(), status: 0
+    };
+    ordersList.push(order);
+
+    // Build receipt
+    var receipt = '<div class="rr"><span>Order</span><span>' + num + '</span></div>' +
+      '<div class="rr"><span>Name</span><span>' + name + '</span></div>' +
+      (orderType==='dinein'
+        ? '<div class="rr"><span>Table</span><span>#' + table + '</span></div>'
+        : '<div class="rr"><span>Address</span><span>' + addr + '</span></div>') +
+      '<div class="rr"><span>Payment</span><span>' + payMap[pay] + '</span></div>' +
+      '<div style="border-top:1px dashed #ccc;margin:0.3em 0;"></div>' +
+      cart.map(function(c){
+        return '<div class="rr"><span>' + c.emoji + ' ' + c.name + ' x' + c.qty + '</span><span>RM ' + (c.price*c.qty).toFixed(2) + '</span></div>';
+      }).join('') +
+      '<div style="border-top:1px dashed #ccc;margin:0.3em 0;"></div>' +
+      (fee ? '<div class="rr"><span>Delivery fee</span><span>RM 5.00</span></div>' : '') +
+      '<div class="rr"><span>SST 8%</span><span>RM ' + tax.toFixed(2) + '</span></div>' +
+      '<div class="rr"><span>Total</span><span>RM ' + total.toFixed(2) + '</span></div>';
+
+    // Close checkout, show success
+    closeModal();
+    document.getElementById('s-num').textContent  = num;
+    document.getElementById('s-eta').textContent  = orderType==='dinein' ? '⏱ Ready at Table #' + table + ' in ~10–15 mins' : '🚗 Estimated delivery: 30–45 mins';
+    document.getElementById('s-receipt').innerHTML = receipt;
+    document.getElementById('s-detail').textContent = orderType==='dinein'
+      ? 'Our kitchen has received your order. Sit back and we\'ll bring it to you!'
+      : 'Confirmed! Our rider will contact you at ' + phone + ' when on the way.';
+
+    document.getElementById('success-overlay').classList.add('open');
+
+    // Add to order list panel
+    renderOrdersList();
+
+    // Simulate status progression
+    setTimeout(function(){ order.status = 1; renderOrdersList(); }, 10000);
+    setTimeout(function(){ order.status = 2; renderOrdersList(); }, 22000);
+    setTimeout(function(){ order.status = 3; renderOrdersList(); }, 38000);
+
+    // Reset form
+    btn.disabled = false;
+    btn.textContent = '✓ Confirm & Place Order';
+    document.getElementById('co-name').value    = '';
+    document.getElementById('co-phone').value   = '';
+    document.getElementById('co-email').value   = '';
+    document.getElementById('co-table').value   = '';
+    document.getElementById('co-special').value = '';
+
+  }
+
+  if (payMethod === 'cash') {
+    setTimeout(doPlaceOrder, 800);
+  } else {
+    showProcessing(doPlaceOrder);
+  }
+}
+
+// ── RENDER ORDER LIST ─────────────────────────────────────────────
+function renderOrdersList() {
+  var empty = document.getElementById('orders-empty');
+  var list  = document.getElementById('orders-list');
+  if (!ordersList.length) { empty.style.display = ''; list.innerHTML = ''; return; }
+  empty.style.display = 'none';
+
+  var statusLabels = ['Received','Preparing', '', 'Complete'];
+  var statusClass  = ['received','preparing','','complete'];
+  var stepNames    = ['Received','Preparing','Ready','Done'];
+  var stepIcons    = ['📋','🍳','','🎉'];
+
+  list.innerHTML = ordersList.slice().reverse().map(function(o) {
+    var readyLabel = o.type === 'delivery' ? 'On the Way' : 'Ready';
+    var sNames = ['Received','Preparing', readyLabel,'Done'];
+    var sIcons = ['📋','🍳', o.type==='delivery'?'🚗':'✅','🎉'];
+    var s = o.status;
+
+    var stepsHtml = sNames.map(function(lbl,i){
+      var cls = i < s ? 'done' : (i===s ? 'active' : '');
+      return '<div class="st-step ' + cls + '">' +
+        '<div class="st-dot">' + (i<=s ? sIcons[i] : '&bull;') + '</div>' +
+        '<span>' + lbl + '</span></div>';
+    }).join('');
+
+    var badgeCls = s===0?'received': s===1?'preparing': s===2?'ready':'complete';
+    var badgeTxt = s===0?'Received': s===1?'Preparing': s===2?readyLabel:'Done';
+    var timeStr  = o.time.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+
+    var itemsSummary = o.items.map(function(c){ return c.emoji+' '+c.name+' x'+c.qty; }).join(' &bull; ');
+
+    return '<div class="order-card">' +
+      '<div class="oc-head">' +
+        '<span class="oc-num">' + o.num + '</span>' +
+        '<span class="oc-badge ' + badgeCls + '">' + badgeTxt + '</span>' +
+      '</div>' +
+      '<div class="oc-meta">' + timeStr + ' &bull; ' + (o.type==='dinein'?'Dine In — Table #'+o.table:'Delivery') + ' &bull; ' + o.payment + '</div>' +
+      '<div class="status-track">' + stepsHtml + '</div>' +
+      '<div class="oc-items" style="margin-top:0.5em;font-size:0.82em;color:#666;">' + itemsSummary + '</div>' +
+      '<div class="oc-total">RM ' + o.total.toFixed(2) + '</div>' +
+    '</div>';
+  }).join('');
+}
+
+// ── SUCCESS CLOSE ─────────────────────────────────────────────────
+function closeSuccess() {
+  document.getElementById('success-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  clearCart();
+  // Scroll to order list
+  document.getElementById('orders-list').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+// ── OVERLAY BACKDROP CLOSE ────────────────────────────────────────
+document.addEventListener('click', function(e) {
+  if (e.target.id === 'checkout-overlay') closeModal();
+  if (e.target.id === 'success-overlay')  closeSuccess();
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') { closeModal(); }
+});
+
+// ── TOAST ─────────────────────────────────────────────────────────
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+
+// ── EMAILJS CONFIG (replace with your real IDs) ───────────────────
+var EJS_KEY      = 'YOUR_PUBLIC_KEY';
+var EJS_SERVICE  = 'YOUR_SERVICE_ID';
+var EJS_TEMPLATE = 'template_order';
+
+function initEmailJS() {
+  if (typeof emailjs !== 'undefined') {
+    try { emailjs.init(EJS_KEY); } catch(e) {}
+  }
+}
+
+function sendOrderReceipt(order) {
+  if (typeof emailjs === 'undefined' || !order.email) return;
+  var itemsList = order.items.map(function(c){
+    return c.name + ' x' + c.qty + '  —  RM ' + (c.price*c.qty).toFixed(2);
+  }).join('\n');
+  emailjs.send(EJS_SERVICE, EJS_TEMPLATE, {
+    to_email:        order.email,
+    customer_name:   order.name,
+    order_number:    order.num,
+    order_type:      order.type === 'dinein' ? 'Dine In' : 'Delivery',
+    table_or_address:order.type === 'dinein' ? 'Table #' + order.table : order.address,
+    items_list:      itemsList,
+    subtotal:        'RM ' + order.sub.toFixed(2),
+    delivery_fee:    order.fee ? 'RM 5.00' : 'N/A',
+    sst:             'RM ' + order.tax.toFixed(2),
+    total:           'RM ' + order.total.toFixed(2),
+    payment_method:  order.payment,
+    special_notes:   order.special || 'None',
+    eta:             order.type === 'dinein' ? '10-15 minutes' : '30-45 minutes'
+  }).then(function(){ console.log('Receipt sent to ' + order.email); })
+    .catch(function(e){ console.error('EmailJS error:', e); });
+}
+
+// ── PAYMENT FUNCTIONS ─────────────────────────────────────────────
+function updateCashAmount() {
+  try {
+    var t = getTotal();
+    var el = document.getElementById('cash-amount-display');
+    if (el) el.textContent = 'RM ' + t.toFixed(2);
+    var qa = document.getElementById('qr-amount');
+    if (qa) qa.textContent = 'RM ' + t.toFixed(2);
+  } catch(e) {}
+}
+
+function switchPay(type, btn) {
+  document.getElementById('pay-method').value = type;
+  document.querySelectorAll('.pay-tab').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  var cash = document.getElementById('pay-cash');
+  var card = document.getElementById('pay-card');
+  var ew   = document.getElementById('pay-ewallet');
+  if (cash) cash.style.display = type === 'cash'    ? '' : 'none';
+  if (card) card.style.display = type === 'card'    ? '' : 'none';
+  if (ew)   ew.style.display   = type === 'ewallet' ? '' : 'none';
+  updateCashAmount();
+  if (type === 'ewallet') startQRTimer();
+}
+
+function showCardFront() {
+  var f = document.getElementById('card-front');
+  var b = document.getElementById('card-back');
+  if (f) f.style.display = '';
+  if (b) b.style.display = 'none';
+}
+
+function showCardBack() {
+  var f = document.getElementById('card-front');
+  var b = document.getElementById('card-back');
+  if (f) f.style.display = 'none';
+  if (b) b.style.display = '';
+}
+
+function fmtCardNum(input) {
+  var v = input.value.replace(/\D/g,'').substring(0,16);
+  input.value = v.replace(/(\d{4})/g,'$1 ').trim();
+  var disp = document.getElementById('card-num-display');
+  if (disp) {
+    var shown = '';
+    for (var i = 0; i < 16; i++) {
+      if (i > 0 && i % 4 === 0) shown += ' ';
+      shown += i < v.length ? v[i] : '\u2022';
+    }
+    disp.textContent = shown;
+  }
+  var brand = v[0]==='4' ? 'VISA' : (v[0]==='5' ? 'MASTERCARD' : (v.substring(0,2)==='37'||v.substring(0,2)==='34' ? 'AMEX' : ''));
+  var bl = document.getElementById('card-brand-logo');
+  if (bl) bl.textContent = brand || '----';
+}
+
+function fmtExpiry(input) {
+  var v = input.value.replace(/\D/g,'');
+  if (v.length >= 2) v = v.substring(0,2) + '/' + v.substring(2,4);
+  input.value = v;
+  var el = document.getElementById('card-exp-display');
+  if (el) el.textContent = v || 'MM/YY';
+}
+
+function fmtCVV(input) {
+  var v = input.value.replace(/\D/g,'').substring(0,4);
+  input.value = v;
+  var el = document.getElementById('card-cvv-display');
+  if (el) el.textContent = v ? v.replace(/./g,'\u2022') : '\u2022\u2022\u2022';
+}
+
+var qrTimerInterval = null;
+function startQRTimer() {
+  clearInterval(qrTimerInterval);
+  var seconds = 300;
+  var cd = document.getElementById('qr-countdown');
+  if (!cd) return;
+  qrTimerInterval = setInterval(function(){
+    seconds--;
+    if (seconds <= 0) { clearInterval(qrTimerInterval); if(cd) cd.textContent = 'Expired'; return; }
+    var m = Math.floor(seconds/60);
+    var s = seconds % 60;
+    if (cd) cd.textContent = (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+  }, 1000);
+}
+
+function selectWallet(w, btn) {
+  document.querySelectorAll('.ew-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  var names = {tng:"Touch 'n Go eWallet", grabpay:"GrabPay", duitnow:"DuitNow QR", boost:"Boost"};
+  var apps  = {tng:"Touch 'n Go",         grabpay:"Grab",     duitnow:"DuitNow",    boost:"Boost"};
+  var wn = document.getElementById('qr-wallet-name');
+  var an = document.getElementById('qr-app-name');
+  if (wn) wn.textContent = names[w] || w;
+  if (an) an.textContent = apps[w]  || w;
+  startQRTimer();
+}
+
+function showProcessing(callback) {
+  var overlay = document.getElementById('processing-overlay');
+  if (!overlay) { callback(); return; }
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  var steps = ['ps1','ps2','ps3','ps4'];
+  steps.forEach(function(id, i) {
+    setTimeout(function() {
+      if (i > 0) {
+        var prev = document.getElementById(steps[i-1]);
+        if (prev) { prev.style.color = '#2E8B57'; prev.style.fontWeight = 'normal'; }
+      }
+      var cur = document.getElementById(id);
+      if (cur) { cur.style.color = 'var(--brown-mid)'; cur.style.fontWeight = 'bold'; }
+    }, i * 800);
+  });
+  setTimeout(function() {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    steps.forEach(function(id){ var el=document.getElementById(id); if(el){el.style.color='';el.style.fontWeight='';} });
+    callback();
+  }, 3500);
+}
+
+// ── INIT ──────────────────────────────────────────────────────────
+initEmailJS();
+document.getElementById('btn-delivery').style.display='none';
+setType('dinein');
+renderMenu();
+renderCart();
+renderOrdersList();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Share your experience at Daily Brew. Your feedback helps us serve you better." />
+  <meta name="keywords" content="daily brew, coffee, cafe, feedback, Kuala Lumpur" />
+  <meta name="author" content="IML254 Group Project" />
+  <title>Daily Brew | Feedback</title>
+  <link rel="stylesheet" type="text/css" href="css/style.css" />
+<style>    /* ── FORM SUCCESS POPUPS ── */
+    .form-success-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 9000; display: none;
+      align-items: center; justify-content: center; padding: 1em;
+    }
+    .form-success-overlay.open { display: flex; }
+    .form-success-box {
+      background: #fff; border-radius: 16px;
+      max-width: 420px; width: 100%;
+      text-align: center; padding: 2.5em 2em 2em;
+      box-shadow: 0 12px 50px rgba(0,0,0,0.25);
+      animation: popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275) both;
+    }
+    @keyframes popIn { from{transform:scale(0.8);opacity:0} to{transform:scale(1);opacity:1} }
+    .popup-icon { font-size: 4em; display: block; margin-bottom: 0.2em; }
+    .popup-title { color: var(--brown-mid); font-size: 1.5em; margin: 0 0 0.3em; }
+    .popup-sub { color: #888; font-size: 0.88em; margin-bottom: 1.2em; }
+    .popup-details {
+      background: var(--cream-warm); border-radius: 8px;
+      padding: 0.9em 1em; text-align: left; margin-bottom: 1.2em; font-size: 0.85em;
+    }
+    .popup-detail-row {
+      display: flex; justify-content: space-between;
+      padding: 0.28em 0; border-bottom: 1px dashed #ddd; color: #444;
+    }
+    .popup-detail-row:last-child { border: none; }
+    .popup-detail-row span:first-child { color: #888; }
+    .popup-detail-row span:last-child { font-weight: bold; color: var(--brown-dark); }
+    .popup-close-btn {
+      background: var(--brown-mid); color: #fff; border: none;
+      border-radius: 7px; padding: 0.7em 2em; font-family: 'Palatino Linotype', serif;
+      font-size: 1em; cursor: pointer; transition: background 0.25s; width: 100%;
+    }
+    .popup-close-btn:hover { background: var(--brown-dark); }
+    /* Star rating */
+    .star-row { display: flex; gap: 0.3em; margin: 0.3em 0 0.8em; }
+    .star-btn {
+      font-size: 2em; background: none; border: none; cursor: pointer;
+      color: #ddd; transition: color 0.15s, transform 0.15s; line-height: 1;
+    }
+    .star-btn.lit, .star-btn.hover { color: var(--gold); transform: scale(1.1); }
+</style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+<div class="announcement-bar">&#9749; New: Salted Caramel Cold Brew &nbsp;|&nbsp; <a href="loyalty.html">Loyalty Programme</a> &#8212; 10th coffee FREE!</div>
+<header id="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo-area">
+      <img src="image/logo.png" alt="Daily Brew logo" class="logo-img" />
+      <span class="logo-text">Daily Brew<span>Est. 2018 &bull; Specialty Coffee</span></span>
+    </a>
+    <button id="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav id="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Menu &#9662;</a>
+          <ul>
+            <li><a href="menu.html">Full Menu</a></li>
+            <li><a href="menu-drinks.html">Drinks</a></li>
+            <li><a href="menu-food.html">Food &amp; Pastries</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="order.html">Order &#9662;</a>
+          <ul>
+            <li><a href="order-dinein.html">&#127869; Dine In</a></li>
+            <li><a href="order.html">&#128666; Online / Delivery</a></li>
+          </ul>
+        </li>
+        <li><a href="reservation.html">Reserve</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="loyalty.html">Loyalty</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">More &#9662;</a>
+          <ul>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+            <li><a href="group.html">Group Members</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="page-banner"><h1>Leave Feedback</h1><p>Your opinion shapes every cup we brew.</p></div>
+<nav class="breadcrumb"><a href="index.html">Home</a> &rsaquo; <span>Feedback</span></nav>
+<section class="section">
+  <div class="container">
+    <div class="grid-2" style="gap:4em;align-items:start;">
+      <div class="form-box">
+        <h2>Share Your Experience</h2>
+        <p style="color:var(--brown-light);margin-bottom:1.5em;">We read every submission. Honest feedback — good or critical — helps us do better.</p>
+        <div id="feedback-msg" class="form-msg hidden" style="display:none;"></div>
+        <form id="feedback-form" action="#" method="post">
+          <div class="form-group"><label for="fb-name">Full Name *</label><input type="text" id="fb-name" name="entry.258399865" required="required" placeholder="Your name" /></div>
+          <div class="form-group"><label for="fb-email">Email *</label><input type="email" id="fb-email" name="entry.1950804995" required="required" placeholder="you@email.com" /></div>
+          <div class="form-group"><label for="fb-visit">Date of Visit</label><input type="date" id="fb-visit" name="entry.1414862369" /></div>
+          <div class="form-group"><label for="fb-rating">Overall Rating *</label>
+            <select id="fb-rating" name="entry.2032657401" required="required">
+              <option value="">-- Select --</option>
+              <option value="⭐️ 5 - Oustanding">&#11088; 5 &#8212; Outstanding</option>
+              <option value="⭐️ 4 - Very Good">&#11088; 4 &#8212; Very Good</option>
+              <option value="⭐️ 3 - Good">&#11088; 3 &#8212; Good</option>
+              <option value="⭐️ 2 - Fair">&#11088; 2 &#8212; Fair</option>
+              <option value="⭐️ 1 - Poor">&#11088; 1 &#8212; Poor</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="fb-category">Category</label>
+            <select id="fb-category" name="entry.223665648">
+              <option value="">-- Optional --</option>
+              <option>Coffee Quality</option><option>Food Quality</option>
+              <option>Staff Service</option><option>Ambiance</option>
+              <option>Cleanliness</option><option>Value for Money</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="fb-comments">Comments *</label>
+            <textarea id="fb-comments" name="entry.868551657" required="required" rows="5" placeholder="Tell us about your visit..."></textarea>
+          </div>
+          <div class="form-group">
+            <label><input type="checkbox" id="fb-recommend" name="entry.2086765013" value="I would recommend Daily Brew to a friend" style="width:auto;margin-right:0.5em;" />
+            I would recommend Daily Brew to a friend</label>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Submit Feedback</button>
+        </form>
+      </div>
+      <div>
+        <h2 style="margin-bottom:1em;">What Guests Are Saying</h2>
+        <div class="testimonial" style="margin-bottom:1.2em;">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"The flat white is consistently perfect. I&#39;ve been a regular for two years and the quality has never dropped."</p>
+          <span class="author">&#8212; Ahmad R., via Feedback Form</span>
+        </div>
+        <div class="testimonial" style="margin-bottom:1.2em;">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Staff are genuinely warm &#8212; not performatively friendly. They remembered my name on my third visit. That matters."</p>
+          <span class="author">&#8212; Kavitha M., via Feedback Form</span>
+        </div>
+        <div class="testimonial" style="margin-bottom:1.2em;">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"The cold brew is extraordinary. My only note: the pastry selection is sometimes sold out by 10am. Maybe bake more?"</p>
+          <span class="author">&#8212; Zachary L., via Feedback Form</span>
+        </div>
+        <div style="padding:1.5em;background:var(--cream-warm);border-radius:8px;margin-top:1.5em;">
+          <h3>Average Ratings</h3>
+          <table style="width:100%;margin-top:0.8em;">
+            <tr><td style="padding:0.4em 0;">Coffee Quality</td><td style="color:var(--gold);">&#9733;&#9733;&#9733;&#9733;&#9733; 4.9</td></tr>
+            <tr><td style="padding:0.4em 0;">Food Quality</td><td style="color:var(--gold);">&#9733;&#9733;&#9733;&#9733;&#9733; 4.7</td></tr>
+            <tr><td style="padding:0.4em 0;">Staff Service</td><td style="color:var(--gold);">&#9733;&#9733;&#9733;&#9733;&#9733; 4.8</td></tr>
+            <tr><td style="padding:0.4em 0;">Ambiance</td><td style="color:var(--gold);">&#9733;&#9733;&#9733;&#9733;&#9733; 4.9</td></tr>
+            <tr><td style="padding:0.4em 0;">Value for Money</td><td style="color:var(--gold);">&#9733;&#9733;&#9733;&#9733; 4.4</td></tr>
+          </table>
+          <p style="font-size:0.8em;color:var(--brown-light);margin-top:0.8em;">Based on 847 reviews &bull; Last updated June 2026</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo-text">&#9749; Daily Brew</span>
+      <p>Specialty coffee, warmly served. Find us daily from 7am to 10pm.</p>
+      <div class="footer-social">
+        <a href="#" class="social-link">Facebook</a>
+        <a href="#" class="social-link">Instagram</a>
+        <a href="#" class="social-link">Twitter</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Explore</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+      <li><a href="menu.html">Menu</a></li><li><a href="gallery.html">Gallery</a></li>
+      <li><a href="events.html">Events</a></li></ul></div>
+    <div class="footer-col"><h4>Visit</h4><ul>
+      <li><a href="reservation.html">Reserve a Table</a></li>
+      <li><a href="loyalty.html">Loyalty Programme</a></li>
+      <li><a href="blog.html">News &amp; Blog</a></li>
+      <li><a href="careers.html">Careers</a></li>
+      <li><a href="faq.html">FAQ</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul>
+      <li><a href="contact.html">Get in Touch</a></li>
+      <li><a href="feedback.html">Leave Feedback</a></li>
+      <li><a href="group.html">Group Members</a></li></ul>
+      <p style="margin-top:1em;font-size:0.85em;color:#7A6555;">&#128205; No. 12, Jalan Ampang,<br/>50450 Kuala Lumpur<br/>
+      &#128222; +603 2110 8899<br/>&#9993; hello@dailybrew.my</p></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="disclaimer-box" style="margin-bottom:1em;text-align:left;">
+      <strong>Disclaimer:</strong> This website is <em>not</em> the official website of Daily Brew. It was developed as a group project for IML254: Introduction to Web Content Development at Universiti Teknologi MARA (UiTM). All content is fictional and for academic purposes only.
+      Recommended browser: Google Chrome 120+ | Optimal resolution: 1280&#215;720 or higher.
+      Copyright &#169; 2026 Daily Brew (Student Project). Last updated: May 2026.
+    </div>
+    <p>&#169; 2026 Daily Brew &bull; Student Project &bull; IML254 &bull; UiTM &bull; All rights reserved.</p>
+  </div>
+</footer>
+<button id="back-to-top" style="display:none;position:fixed;bottom:2em;right:2em;background:var(--brown-mid);color:#fff;border:none;border-radius:50%;width:44px;height:44px;font-size:1.2em;cursor:pointer;z-index:500;box-shadow:0 2px 10px rgba(0,0,0,0.3);" aria-label="Back to top">&#9650;</button>
+<script type="text/javascript" src="js/main.js"></script>
+<script>
+  function closePopup(id) {
+    var el = document.getElementById(id);
+    if (el) { el.style.display = 'none'; document.body.style.overflow = ''; }
+  }
+
+  // ── Feedback Form → Google Forms ──
+  // SETUP: Replace entry.258399865 / _EMAIL / _VISITDATE / _RATING / _CATEGORY / _COMMENTS / _RECOMMEND above
+  // and FORM_ID below with your real Google Form values.
+  // How to find them: open your form → F12 → Console → run the entry-ID finder script.
+  document.getElementById('feedback-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var msg = document.getElementById('feedback-msg');
+    var btn = this.querySelector('button[type="submit"]');
+
+    var name     = document.getElementById('fb-name').value.trim();
+    var email    = document.getElementById('fb-email').value.trim();
+    var rating   = document.getElementById('fb-rating').value;
+    var comments = document.getElementById('fb-comments').value.trim();
+    var recommend = document.getElementById('fb-recommend').checked;
+
+    if (!name || !email || !rating || !comments || !recommend) {
+      msg.className = 'form-msg'; msg.style.display = ''; msg.textContent = '⚠ Please fill in all required fields, including the recommendation checkbox.';
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      msg.className = 'form-msg'; msg.style.display = ''; msg.textContent = '⚠ Please enter a valid email.';
+      return;
+    }
+
+    var FORM_ID = '1FAIpQLSccGZVH-xSSXCNXuE7jBh4C4xnSLN2qYF2o7kWchqDaTerOIg'; // from forms.gle/3Qpqa64skij8gevLA
+    var BASE = 'https://docs.google.com/forms/d/e/' + FORM_ID + '/formResponse';
+
+    var fields = {};
+    new FormData(this).forEach(function(v, k) { fields[k] = v; });
+
+    // Google Forms date fields require split year/month/day sub-entries
+    var DATE_ENTRY = 'entry.1414862369';
+    if (fields[DATE_ENTRY]) {
+      var parts = fields[DATE_ENTRY].split('-');
+      fields[DATE_ENTRY + '_year']  = parts[0];
+      fields[DATE_ENTRY + '_month'] = parts[1];
+      fields[DATE_ENTRY + '_day']   = parts[2];
+      delete fields[DATE_ENTRY];
+    }
+
+    var iframe = document.createElement('iframe');
+    iframe.name = 'hidden-submit-feedback';
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+
+    var tempForm = document.createElement('form');
+    tempForm.method = 'POST';
+    tempForm.action = BASE;
+    tempForm.target = 'hidden-submit-feedback';
+    Object.keys(fields).forEach(function(k) {
+      var inp = document.createElement('input');
+      inp.type = 'hidden'; inp.name = k; inp.value = fields[k];
+      tempForm.appendChild(inp);
+    });
+    document.body.appendChild(tempForm);
+    tempForm.submit();
+
+    btn.disabled = true;
+    var formEl = this;
+    setTimeout(function() {
+      btn.disabled = false;
+      formEl.reset();
+      document.getElementById('feedback-success-popup').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }, 600);
+  });
+</script>
+
+<div class="form-success-overlay" id="feedback-success-popup">
+  <div class="form-success-box">
+    <span class="popup-icon">&#128149;</span>
+    <h2 class="popup-title">Thank You!</h2>
+    <p class="popup-sub">Your feedback has been received. We truly appreciate you taking the time to share your experience with us.</p>
+    <button class="popup-close-btn" onclick="closePopup('feedback-success-popup')">&#10003; Close</button>
+  </div>
+</div>
+</body></html>
